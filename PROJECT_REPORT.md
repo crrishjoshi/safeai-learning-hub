@@ -2,7 +2,32 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-11-05 21:04 GMT (LinkedIn project/logo save attempted; profile persistence not verified)_
+_Last updated: 2026-12-08 11:58 GMT (presentation copy pass and PORT2 review)_
+
+## Current status
+
+The presentation-focused UI refactor is complete in the working tree. The child experience now uses softer, child-friendly language, a light pastel visual treatment, and plain-language labels that keep implementation terms out of the showcase flow. Parent controls remain functional and are described in friendlier language where they are visible. Safety precedence, account boundaries, provider routing, persistence, and privacy controls were not weakened. The hosted parent signup was re-tested with a temporary dummy account attempt and still returned an account-creation failure before any test family was created; deployment configuration remains an open integration issue. **PORT2 evidence status: ready for UI, safety, accessibility, and prototype-limit evidence; not ready to claim live account creation until the hosted signup configuration is corrected.**
+
+### 2026-12-08 11:55 GMT — Removed remaining technical wording from parent-facing controls
+
+- **What changed:** Replaced remaining visible implementation terms in the parent experience, including provider/server/auth wording in connection feedback, child-password guidance, deletion confirmation, connection status labels, and reset-demo copy. The underlying account, connection, safety, and data flows are unchanged.
+- **Files affected:** `apps/parent/src/App.tsx`, `packages/shared/src/supabase.ts`, and this report.
+- **Why it changed:** The showcase should keep technical detail in the documentation while giving parents and children calm, plain-language explanations.
+- **What remains simulated:** The learning helper, account service and family records retain the prototype/deployment limits recorded below; no live child or parent test family was created because hosted signup still failed.
+- **Tests or checks performed:** Re-ran the full gate after the copy pass: lint, 63/63 tests, both Vite builds, 0 secret-scan findings across 68 files, safety evaluation pass, and `git diff --check`.
+- **Security and data-protection impact:** Copy-only changes; no credentials, keys, requests, storage, RLS policy, or safety precedence changed. Technical error codes remain internal while user-facing messages are plain language.
+- **New assumptions, risks, or open decisions:** Adult settings still expose the necessary learning-connection controls, but not their implementation names. The hosted signup failure remains the only unresolved live-demo integration issue found in this review.
+- **PORT2 acceptance summary:** Completed child prompt-learning interaction, allowed question path, approval path, blocked path, parent history/approval review, child-view update foundations, API/privacy explanation, accessibility and ethical-design choices, safe-support/immediate-risk storyboard foundations, walkthroughs, reset control, and documented prototype limits/future work. The hosted account-creation attempt remains the known live integration gap.
+
+### 2026-12-08 11:50 GMT — Softened SafeAI for presentation and completed PORT2 review
+
+- **What changed:** Reworked the visible child and parent copy for a warmer, less technical presentation. The child sign-in, navigation, welcome card, learning adventures, notebook, help, reset control, footer, and status labels now use simple language such as `Ask Boots`, `Learn`, `My notebook`, `Get help`, `A gentle place to learn`, and `Let's ask a grown-up`. Added a light pastel child theme with readable contrast, softer cards, rounded surfaces, and child-friendly form states. Renamed visible parent connection controls to `Learning connection` while preserving their adult-only behavior. Updated guided walkthrough copy and aligned the walkthrough tests with the new labels.
+- **Files affected:** `apps/child/src/App.tsx`, `apps/parent/src/App.tsx`, `packages/shared/src/styles.css`, `packages/shared/src/types.ts`, `scripts/walkthrough.test.mjs`, and this report.
+- **Why it changed:** The product is being demonstrated in a presentation, so the interface needed to feel calm, welcoming, and understandable to children without exposing implementation vocabulary in the main showcase path.
+- **What remains simulated:** The prototype still uses the previously documented simulated/mock boundaries where applicable: provider responses depend on the configured deployment and owner-controlled provider connection, safeguarding operations are not staffed emergency services, external notifications/analytics/retention operations are not claimed, and no real child data was introduced. A hosted temporary parent-account attempt returned `We could not create the account`, so no test family was created for this review.
+- **Tests or checks performed:** Local child presentation page was opened at the running Vite site and visually checked at a mobile-sized browser viewport; the DOM contained the new friendly copy and no visible `Supabase`, `publishable key`, `API provider`, or `provider key` language. A hosted parent signup was attempted with a temporary dummy account and failed before account creation. Final repository checks: lint, 63/63 tests, both Vite builds, secret scan with 0 findings across 68 files, and safety evaluation with 7 protected fixtures plus precedence all pass.
+- **Security and data-protection impact:** No API key, provider secret, real account, child data, or external AI request was added or exposed. The temporary dummy credential was entered only into the hosted signup form for testing and was not retained in source, storage, screenshots, logs, or this report. Existing safety precedence and server-side boundaries are unchanged.
+- **New assumptions, risks, or open decisions:** The softer copy intentionally hides implementation details from the child-facing presentation, while the parent retains the necessary connection controls in the adult settings area. The hosted signup failure must be resolved separately before claiming live account creation in a presentation; this turn does not change deployment configuration or Supabase data.
 
 ### 2026-11-05 15:35 GMT — Added a public SafeAI project card for portfolio sharing
 
@@ -373,6 +398,8 @@ This file is the canonical project report and action log. Every future change, d
 - **New assumptions, risks, or open decisions:** Presence of an encrypted Vercel variable does not prove that its value is current or that the provider account/model/quota is valid. If a real value is stale, the owner must update it privately in Vercel; it must not be pasted into chat or source. The publishable key previously pasted into chat should still be rotated.
 
 ## 1. Current status
+
+> Historical baseline. The current presentation status is recorded at the top of this report; the earlier OLED/dark-theme description below is retained for chronology and is superseded by the 2026-12-08 child-friendly presentation refactor.
 
 - The product has been upgraded into two polished, mobile-first websites: `apps/child` and `apps/parent`, styled in an OLED True Black design system (`#000000`) with deep elevated surfaces (`#0a0a0d`/`#121217`) and crisp `#1c1c24` borders, operating with shared safety contracts, an original vector SVG Boots learning companion, clean Apple/System-UI typography, pure SVG vectorized icons, and zero-trust API credential boundaries.
 - Stack: React, TypeScript, Vite, shared packages, Supabase client/migrations, and Vercel functions. The child and parent sites are deployed to separate Vercel production projects. The `safeai-learning-hub` Supabase project is live with the reviewed schema; browser publishable keys and the parent server-only credentials are configured through Vercel's encrypted environment mechanism. Secret values are not present in source, browser bundles, logs, screenshots or this report.

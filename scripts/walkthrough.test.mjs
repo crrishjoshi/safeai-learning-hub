@@ -35,7 +35,7 @@ test('child and parent walkthrough foundations have real contextual popovers and
   for (const target of childTargets) {
     assert.ok(child.includes(target) || types.includes(target), `Missing child walkthrough target: ${target}`)
   }
-  assert.match(child, /Restart guided walkthrough/)
+  assert.match(child, /Show me around again/)
 
   // Parent app walkthrough targets (10 controls)
   const parentTargets = [
@@ -61,8 +61,8 @@ test('child and parent walkthrough foundations have real contextual popovers and
 test('parent UI enforces masked API settings and multi-child switching', () => {
   assert.match(parent, /type="password"/)
   assert.match(parent, /maskedEnding/)
-  assert.match(parent, /Rotate key/)
-  assert.match(parent, /Test connection/)
+  assert.match(parent, /Change connection/)
+  assert.match(parent, /Check connection/)
   assert.match(parent, /Create a new parent account/)
   assert.match(parent, /Create a child account/)
   assert.match(parent, /fetchLinkedChildren/)
@@ -77,7 +77,7 @@ test('parent UI enforces masked API settings and multi-child switching', () => {
 test('new product has separate app entry points and no retired demo controls', () => {
   assert.ok(fs.existsSync(path.join(root, 'apps/child/index.html')))
   assert.ok(fs.existsSync(path.join(root, 'apps/parent/index.html')))
-  assert.match(child, /Sign in with the child account created by your parent/)
+  assert.match(child, /Sign in with the account your grown-up made for you/)
   assert.doesNotMatch(child, /Create (?:a|your) .*account/i)
   for (const source of [child, parent]) {
     assert.doesNotMatch(source, /View switcher|\/demo/)

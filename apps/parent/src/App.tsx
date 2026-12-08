@@ -146,10 +146,10 @@ function AuthGate({ notice }: { notice?: string }) {
 
   const heading = mode === 'create' ? 'Create your family space.' : mode === 'reset' ? 'Reset your password.' : 'Support their learning journey.'
   const intro = mode === 'create'
-    ? 'Create the parent account that will own your family space. Supabase Auth keeps only a secure hash of your password; SafeAI never sees or stores it.'
+    ? 'Create the grown-up account that will look after your family space. Your password stays protected and is never shown inside SafeAI.'
     : mode === 'reset'
       ? 'Enter the email for your parent account and we will send a single-use reset link.'
-      : 'Sign in to review family settings, approval requests, and safety activity. Parent access is strictly separate from the child website.'
+      : 'Sign in to review family settings, approval requests, and safety activity. Your grown-up space stays separate from the child website.'
   const busyLabel = mode === 'create' ? 'Creating account…' : mode === 'reset' ? 'Sending link…' : 'Signing in…'
   const submitLabel = mode === 'create' ? 'Create parent account' : mode === 'reset' ? 'Send reset link' : 'Sign in'
 
@@ -163,9 +163,9 @@ function AuthGate({ notice }: { notice?: string }) {
         {notice && <p className="error-text" role="alert">{notice}</p>}
         {!supabaseConfigured && (
           <div className="notice notice-preview" role="status" style={{ marginTop: '1.5rem' }}>
-            <strong>Account service unavailable</strong>
+            <strong>Your family space needs one setup step</strong>
             <br />
-            This deployment is missing its Supabase URL and publishable key, so sign-in and account creation are switched off. Set both in the hosting environment and redeploy.
+            Ask the person setting up the demonstration to finish the family-space setup before signing in or creating an account.
           </div>
         )}
         <form className="auth-form" onSubmit={submit}>
@@ -748,7 +748,7 @@ export default function App() {
     try {
       const result = await testProviderConnection()
       setApiSettings((current) => ({ ...current, provider: result.provider, isConfigured: true, connectionStatus: 'connected', lastTested: new Date(result.lastTested).toLocaleString() }))
-      setApiFeedback('Connection test passed. Allowed child questions can now use the selected provider through the server safety boundary.')
+      setApiFeedback('The learning connection is ready. Safe questions can now use the learning helper.')
     } catch (caught) {
       const code = caught instanceof Error ? caught.message : 'provider_request_failed'
       setApiSettings((current) => ({ ...current, connectionStatus: current.isConfigured ? 'testing' : 'not-configured' }))
@@ -784,7 +784,7 @@ export default function App() {
       connectionStatus: 'testing',
       lastTested: 'Never',
     })
-    setApiFeedback('Key saved encrypted on the server. Test the connection to enable provider-backed answers.')
+      setApiFeedback('Your learning connection is saved. Check it to let Boots use it for safe answers.')
   }
 
   const handleDisableKey = () => {
@@ -806,7 +806,7 @@ export default function App() {
       return
     }
     setApiSettings(INITIAL_API_SETTINGS)
-    setApiFeedback('Key removed. The encrypted key and its masked details were deleted from the server.')
+      setApiFeedback('The learning connection was removed. Nothing else changed.')
   }
 
   // Walkthrough navigation handler that automatically switches tabs if target is elsewhere
@@ -875,7 +875,7 @@ export default function App() {
     try {
       await deleteFamilyData(deleteConfirmation)
       await signOut()
-      setPrivacyFeedback('Family records were deleted. You have been signed out; your Supabase login account remains available to create a new family later.')
+      setPrivacyFeedback('Family records were deleted. You have been signed out; your parent sign-in can be used to create a new family later.')
       setAccess('signed-out')
       setChildren([])
       setSelectedChildId('')
@@ -990,7 +990,7 @@ export default function App() {
       <main className="main">
         {supabaseConfigured && (
           <p className="notice notice-preview" role="status">
-            <strong>Signed in.</strong> This space shows only family records returned for your account. Create a child account in Settings to begin; no fictional children are substituted.
+            <strong>You’re signed in.</strong> This space shows only your family’s information. Add a child in Settings to begin.
           </p>
         )}
         {familyDataError && (
@@ -1049,8 +1049,8 @@ export default function App() {
             <div className="page-heading">
               <div>
                 <p className="eyebrow">Family space</p>
-                <h1>{activeChild ? `${activeChild.name}’s learning activity.` : 'Your family learning activity.'}</h1>
-                <p>Support their digital curiosity while respecting the transparent visibility boundary.</p>
+                <h1>{activeChild ? `${activeChild.name}’s learning corner.` : 'Your family learning corner.'}</h1>
+                <p>See how your child is learning, and choose when they need a little grown-up help.</p>
               </div>
             </div>
 
@@ -1062,21 +1062,21 @@ export default function App() {
               </div>
               <div className="stat">
                 <span className="stat-value">{activeChild?.activeApprovals ?? 0}</span>
-                <span className="stat-label">pending approvals</span>
+                  <span className="stat-label">needs your say</span>
               </div>
               <div className="stat">
                 <span className="stat-value">{activeChild?.chatPaused ? 'Paused' : activeChild ? 'Active' : '—'}</span>
-                <span className="stat-label">chat status</span>
+                  <span className="stat-label">learning space</span>
               </div>
             </div>
 
             <div className="grid grid-two">
               <article className="panel panel-soft" aria-labelledby="privacy-metrics-heading">
                 <div className="section-head" style={{ margin: '0 0 .8rem' }}>
-                  <h2 id="privacy-metrics-heading">Privacy-safe activity</h2>
-                  <span className="status-label status-allowed">Live totals</span>
+                  <h2 id="privacy-metrics-heading">A gentle glance</h2>
+                  <span className="status-label status-allowed">Simple totals</span>
                 </div>
-                <p className="small">Aggregate counts only. SafeAI does not send chat wording to analytics.</p>
+                <p className="small">A simple count of learning moments. The words from chats are not used for these totals.</p>
                 <div className="stats-row" style={{ margin: 0 }}>
                   <div className="stat"><span className="stat-value">{metrics.allowed_count}</span><span className="stat-label">allowed</span></div>
                   <div className="stat"><span className="stat-value">{metrics.approval_count}</span><span className="stat-label">reviews</span></div>
@@ -1085,7 +1085,7 @@ export default function App() {
               </article>
               <article className="panel panel-soft" aria-labelledby="notifications-heading">
                 <div className="section-head" style={{ margin: '0 0 .8rem' }}>
-                  <h2 id="notifications-heading">Family notifications</h2>
+                  <h2 id="notifications-heading">Little heads-ups</h2>
                   <span className="status-label status-approval">{notifications.filter((item) => !item.readAt).length} new</span>
                 </div>
                 {notifications.length === 0 ? <p className="small">No new family notifications.</p> : notifications.slice(0, 3).map((item) => (
@@ -1100,9 +1100,9 @@ export default function App() {
             <div className="grid grid-two">
               <article className="panel panel-soft">
                 <div className="section-head" style={{ margin: '0 0 .8rem' }}>
-                  <h2>Approval requests</h2>
+                  <h2>Things to look at together</h2>
                   <button type="button" className="button button-quiet" onClick={() => { playTapSound(); setActiveTab('approvals') }}>
-                    Open centre
+                    Open requests
                   </button>
                 </div>
                 {childApprovals.filter((a) => a.status === 'pending').length > 0 ? (
@@ -1122,9 +1122,9 @@ export default function App() {
 
               <article className="panel protected-card">
                 <div className="section-head" style={{ margin: '0 0 .8rem' }}>
-                  <h2>Safety alerts</h2>
+                  <h2>Extra care alerts</h2>
                   <button type="button" className="button button-quiet" onClick={() => { playTapSound(); setActiveTab('alerts') }}>
-                    View alerts
+                    View details
                   </button>
                 </div>
                 <div className="list-row" style={{ padding: 0 }}>
@@ -1141,12 +1141,12 @@ export default function App() {
 
             {/* Privacy notice banner */}
             <section className="panel privacy-card">
-              <h2>What parent visibility means</h2>
+              <h2>Your child’s privacy</h2>
               <p className="small">
-                {activeChild ? `${activeChild.name} is shown an upfront notice before beginning chat: selected study activity and sensitive flagged topics may be reviewed by you.` : 'Create a linked child account to show the privacy notice and access controls for that child.'} This system avoids covert surveillance and never treats parent approval as a replacement for professional safeguarding.
+                {activeChild ? `${activeChild.name} sees a clear notice before beginning: some learning activity and topics needing extra care may be reviewed by you.` : 'Create a linked child account to show the privacy notice and family controls for that child.'} SafeAI is designed for open, caring conversations—not secret watching.
               </p>
               <button type="button" className="button button-secondary button-sm" onClick={() => { playTapSound(); setActiveTab('settings') }}>
-                Review family access controls
+                Review family choices
               </button>
             </section>
           </div>
@@ -1260,9 +1260,9 @@ export default function App() {
           <div id="tour-parent-history" className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">Audit trail</p>
-                <h1>{activeChild ? `${activeChild.name}’s conversation history.` : 'Conversation history.'}</h1>
-                <p>Transparent record of learning attempts with safety classification labels. Blocked and approval entries are redacted receipts; protected immediate-risk records stay in Safety alerts.</p>
+                <p className="eyebrow">A clear record</p>
+                <h1>{activeChild ? `${activeChild.name}’s learning history.` : 'Learning history.'}</h1>
+                <p>A simple record of learning attempts with clear safety labels. Some sensitive details stay protected and appear only in Safety alerts.</p>
               </div>
             </div>
 
@@ -1330,9 +1330,9 @@ export default function App() {
           <div id="tour-parent-alerts" className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">Safeguarding boundary</p>
-                <h1>Safety alerts.</h1>
-                <p>High-risk disclosures follow a protected escalation protocol rather than ordinary chat history.</p>
+                <p className="eyebrow">When extra care is needed</p>
+                <h1>Safety and support.</h1>
+                <p>The most serious concerns go to a protected support view instead of ordinary learning history.</p>
               </div>
             </div>
 
@@ -1398,9 +1398,9 @@ export default function App() {
           <div className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">Control centre</p>
-                <h1>Family & security settings.</h1>
-                <p>Manage child access privileges, API provider keys, and privacy policies.</p>
+                <p className="eyebrow">Family choices</p>
+                <h1>Family & safety settings.</h1>
+                <p>Choose who can join, what your child can explore, and when you would like a gentle heads-up.</p>
               </div>
             </div>
 
@@ -1440,7 +1440,7 @@ export default function App() {
                     </div>
                     {passwordChildId === child.id && (
                       <form id={`child-password-form-${child.id}`} className="auth-form" onSubmit={(event) => void handleSetChildPassword(event, child.id)} style={{ marginTop: '0.75rem' }}>
-                        <p className="small">Choose a new password for {child.name}. Their old password stops working. SafeAI passes it only to Supabase Auth and keeps the new password only in this page until you finish sharing it.</p>
+                        <p className="small">Choose a new password for {child.name}. Their old password stops working. Keep the new password private until you finish sharing it.</p>
                         <div className="field">
                           <label htmlFor={`child-new-password-${child.id}`}>New password</label>
                           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'stretch', flexWrap: 'wrap' }}>
@@ -1465,7 +1465,7 @@ export default function App() {
               </div>
               <form className="auth-form" onSubmit={(event) => void handleCreateChild(event)} style={{ marginTop: '1.25rem' }}>
                 <h3>Create a child account</h3>
-                <p className="small">The child will sign in on the separate child website. SafeAI stores the password only through Supabase Auth; keep the temporary password private.</p>
+                <p className="small">The child will sign in on the separate child website. Keep the temporary password private; you can change it later.</p>
                 <div className="field">
                   <label htmlFor="child-display-name">Child display name</label>
                   <input id="child-display-name" type="text" value={childForm.displayName} onChange={(e) => setChildForm({ ...childForm, displayName: e.target.value })} required maxLength={80} />
@@ -1598,45 +1598,45 @@ export default function App() {
               <div className="api-lock-banner">
                 <IconLock size={16} />
                 <span>
-                  <strong>Parent-only security area:</strong> API credentials are encrypted and stored server-side only. Raw secrets are never exposed in browser code.
+                  <strong>Grown-up only:</strong> the protected learning connection is kept away from the child space.
                 </span>
               </div>
 
 
               <h2 id="api-heading" style={{ marginTop: '1.2rem' }}>
-                AI provider configuration
+                Learning connection
               </h2>
               <p className="small">
-                Save, rotate or remove your family's provider key. This page only ever shows the provider and the last four characters. Test the connection to verify it before allowed child questions use it.
+                This is the protected connection that helps Boots prepare answers. Only grown-ups can change it, and the private details are never shown in the child space.
               </p>
 
               <div className="api-status-card">
                 <div className="api-meta-grid">
                   <div className="api-meta-cell">
-                    <span className="api-meta-label">Provider</span>
+                    <span className="api-meta-label">Learning helper</span>
                     <span className="api-meta-val">
-                      {apiSettings.isConfigured ? PROVIDER_NAMES[apiSettings.provider] : 'None'}
+                      {apiSettings.isConfigured ? PROVIDER_NAMES[apiSettings.provider] : 'Not connected yet'}
                     </span>
                   </div>
                   <div className="api-meta-cell">
                     <span className="api-meta-label">Status</span>
                     <span className={`status-label status-${apiSettings.connectionStatus === 'connected' ? 'allowed' : apiSettings.connectionStatus === 'disabled' ? 'blocked' : 'support'}`}>
-                      {apiSettings.connectionStatus}
+                      {apiSettings.connectionStatus === 'connected' ? 'Ready to learn' : apiSettings.connectionStatus === 'disabled' ? 'Paused' : 'Needs a check'}
                     </span>
                   </div>
                   <div className="api-meta-cell">
-                    <span className="api-meta-label">Active Key</span>
+                    <span className="api-meta-label">Protected detail</span>
                     <span className="api-masked-code">{apiSettings.maskedEnding}</span>
                   </div>
                   <div className="api-meta-cell">
-                    <span className="api-meta-label">Last tested</span>
+                    <span className="api-meta-label">Last checked</span>
                     <span className="api-meta-val" style={{ fontSize: '.84rem' }}>{apiSettings.lastTested}</span>
                   </div>
                 </div>
 
                 <div className="row-actions" style={{ justifyContent: 'flex-start', marginTop: '.4rem' }}>
                   <button type="button" className="button button-primary button-sm" onClick={handleTestConnection} disabled={apiBusy}>
-                    Test connection
+                    Check connection
                   </button>
                   <button
                     type="button"
@@ -1644,7 +1644,7 @@ export default function App() {
                     onClick={() => setShowRotateKeyInput(!showRotateKeyInput)}
                     disabled={apiBusy}
                   >
-                    {showRotateKeyInput ? 'Cancel rotate' : 'Rotate key'}
+                    {showRotateKeyInput ? 'Cancel change' : 'Change connection'}
                   </button>
                   <button
                     type="button"
@@ -1652,7 +1652,7 @@ export default function App() {
                     onClick={handleDisableKey}
                     disabled={apiBusy || apiSettings.connectionStatus !== 'connected'}
                   >
-                    Disable
+                    Pause connection
                   </button>
                   <button
                     type="button"
@@ -1660,7 +1660,7 @@ export default function App() {
                     onClick={() => void handleRemoveKey()}
                     disabled={apiBusy || !apiSettings.isConfigured}
                   >
-                    Remove
+                    Remove connection
                   </button>
                 </div>
               </div>
@@ -1668,7 +1668,7 @@ export default function App() {
               {showRotateKeyInput && (
                 <form className="auth-form" onSubmit={(e) => void handleSaveRotatedKey(e)} style={{ marginTop: '1rem' }}>
                   <div className="field">
-                    <label htmlFor="rotate-provider">Provider</label>
+                    <label htmlFor="rotate-provider">Learning helper</label>
                     <select id="rotate-provider" value={providerDraft} onChange={(e) => setProviderDraft(e.target.value as Provider)}>
                       <option value="anthropic">Anthropic</option>
                       <option value="openai">OpenAI</option>
@@ -1676,12 +1676,12 @@ export default function App() {
                     </select>
                   </div>
                   <div className="field">
-                    <label htmlFor="rotate-key-input">New provider API key (hidden as you type)</label>
+                    <label htmlFor="rotate-key-input">Private connection detail</label>
                     <input
                       id="rotate-key-input"
                       type="password"
                       autoComplete="new-password"
-                      placeholder={supabaseConfigured ? 'Sent once to the server, then encrypted' : 'Preview: the key is discarded, never sent'}
+                      placeholder={supabaseConfigured ? 'Used once to set up the connection' : 'Preview: this detail is discarded, never sent'}
                       spellCheck={false}
                       value={newKeyDraft}
                       onChange={(e) => setNewKeyDraft(e.target.value)}
@@ -1689,7 +1689,7 @@ export default function App() {
                     />
                   </div>
                   <button className="button button-primary button-sm" disabled={apiBusy || !newKeyDraft.trim()}>
-                    {apiBusy ? 'Saving…' : 'Save key'}
+                      {apiBusy ? 'Saving…' : 'Save connection'}
                   </button>
                 </form>
               )}
@@ -1747,7 +1747,7 @@ export default function App() {
             <section className="panel" aria-labelledby="parent-reset-heading">
               <h2 id="parent-reset-heading">Reset demo</h2>
               <p className="small">
-                Clears only temporary preview decisions, filters and local control changes. It does not delete accounts, child records or a stored provider key.
+                Clears only temporary preview decisions, filters and local control changes. It does not delete accounts, child records or your saved learning connection.
               </p>
               <button type="button" className="button button-secondary" onClick={resetDemo}>
                 Reset demo
@@ -1810,7 +1810,7 @@ export default function App() {
 
       {/* Footer Disclaimer */}
       <footer className="footer-note">
-        {supabaseConfigured ? 'Signed in · Live family records' : 'Account sign-in required'} · Parent oversight · Provider use is parent-controlled
+        {supabaseConfigured ? 'Your family learning space' : 'A grown-up needs to set up this space'} · Caring family choices
       </footer>
     </div>
   )

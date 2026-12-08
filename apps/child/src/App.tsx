@@ -80,7 +80,7 @@ function Brand() {
       <span className="brand-mark brand-mark-child" aria-hidden="true" />
       <span>
         <span className="brand-word">SafeAI</span>
-        <span className="brand-sub">Boots Study Buddy</span>
+        <span className="brand-sub">Boots' study space</span>
       </span>
     </a>
   )
@@ -109,22 +109,22 @@ function AuthGate({ notice }: { notice?: string }) {
     <main className="auth-shell child-auth">
       <section className="auth-card" aria-labelledby="child-sign-in-title">
         <Brand />
-        <p className="eyebrow">Study space</p>
-        <h1 id="child-sign-in-title">Your friendly AI study buddy.</h1>
+        <p className="eyebrow">Your study space</p>
+        <h1 id="child-sign-in-title">A gentle place to learn.</h1>
         <p className="small">
-          Sign in with the child account created by your parent or guardian. Keep real personal details, other passwords and private photos out of your chats.
+          Sign in with the account your grown-up made for you. Boots can help with schoolwork, ideas, and curious questions.
         </p>
         {notice && <p className="error-text" role="alert">{notice}</p>}
         {!supabaseConfigured && (
           <div className="notice notice-preview" role="status" style={{ marginTop: '1.5rem' }}>
-            <strong>Account service unavailable</strong>
+            <strong>Your study space needs a grown-up setup step</strong>
             <br />
-            This deployment is missing its Supabase URL and publishable key, so sign-in is switched off. Child accounts are created by a parent in the parent space.
+            Ask your parent or guardian to finish setting up your family space. Child accounts are created by a grown-up in the family space.
           </div>
         )}
         <form className="auth-form" onSubmit={submit}>
             <div className="field">
-              <label htmlFor="child-email">Email</label>
+              <label htmlFor="child-email">Your email</label>
               <input
                 id="child-email"
                 type="email"
@@ -135,7 +135,7 @@ function AuthGate({ notice }: { notice?: string }) {
               />
             </div>
             <div className="field">
-              <label htmlFor="child-password">Password</label>
+              <label htmlFor="child-password">Your password</label>
               <input
                 id="child-password"
                 type="password"
@@ -147,14 +147,14 @@ function AuthGate({ notice }: { notice?: string }) {
             </div>
             {error && <p className="error-text" role="alert">{error}</p>}
             <button className="button button-primary" disabled={!supabaseConfigured || busy}>
-              {busy ? 'Signing in…' : 'Sign in'}
+              {busy ? 'Opening your space…' : 'Open my space'}
             </button>
             <p className="small" style={{ margin: 0 }}>
-              Forgot your password or need an account? Ask your parent or guardian. They manage child accounts from the parent space.
+              Need help signing in? Ask your parent or guardian. They look after child accounts from the family space.
             </p>
           </form>
         <p className="small" style={{ marginTop: '1rem', marginBottom: 0 }}>
-          Not an emergency service · If you feel unsafe, talk to a trusted adult.
+          For learning and practice · If you feel unsafe, talk to a trusted adult.
         </p>
       </section>
     </main>
@@ -168,7 +168,7 @@ function StatusBadge({ outcome }: { outcome: SafetyOutcome }) {
         <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <IconBook size={13} />
         </span>
-        Study topic
+        Great for learning
       </span>
     )
   }
@@ -177,7 +177,7 @@ function StatusBadge({ outcome }: { outcome: SafetyOutcome }) {
       <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}>
         <IconHeart size={13} />
       </span>
-      Personal topic · Talk to a professional or parent
+      Let's ask a grown-up
     </span>
   )
 }
@@ -195,7 +195,7 @@ export default function App() {
     {
       id: 'msg-welcome',
       sender: 'assistant',
-      text: 'Hi! I’m Boots, your learning companion. Ask me any study question, brainstorm homework ideas, or explore our interactive AI lessons.',
+      text: 'Hi! I’m Boots 🌈 Ask me a school question, dream up an idea, or try one of our fun learning adventures.',
       time: 'Just now',
     },
   ])
@@ -338,8 +338,8 @@ export default function App() {
     setProviderIssue(
       !response.ok && response.result.error
         ? response.result.error === 'provider_authentication_failed' || response.result.error === 'provider_quota_exceeded' || response.result.error === 'provider_model_unavailable'
-          ? 'The AI connection is busy right now, so Boots used a prepared answer.'
-          : 'The AI service did not answer this time, so Boots used a prepared answer. Try again in a moment.'
+          ? 'Boots is using a ready-made answer for now. You can try again in a little while.'
+          : 'Boots is taking a little pause. You can try again in a moment.'
         : null,
     )
     const userMsg: ChatMessage = {
@@ -416,7 +416,7 @@ export default function App() {
       {
         id: 'msg-welcome-reset',
         sender: 'assistant',
-        text: 'Hi! I’m Boots, your learning companion. Ask me any study question, brainstorm homework ideas, or explore our interactive AI lessons.',
+        text: 'Hi! I’m Boots 🌈 Ask me a school question, dream up an idea, or try one of our fun learning adventures.',
         time: 'Just now',
       },
     ])
@@ -447,7 +447,7 @@ export default function App() {
             aria-current={activeTab === 'chat' ? 'page' : undefined}
           >
             <span className="topbar-nav-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}><IconChat size={15} /></span>
-            <span>Chat</span>
+            <span>Ask Boots</span>
           </button>
           <button
             type="button"
@@ -456,7 +456,7 @@ export default function App() {
             aria-current={activeTab === 'lessons' ? 'page' : undefined}
           >
             <span className="topbar-nav-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}><IconBook size={15} /></span>
-            <span>Lessons</span>
+            <span>Learn</span>
           </button>
           <button
             type="button"
@@ -465,7 +465,7 @@ export default function App() {
             aria-current={activeTab === 'history' ? 'page' : undefined}
           >
             <span className="topbar-nav-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}><IconClock size={15} /></span>
-            <span>History</span>
+            <span>My notebook</span>
           </button>
           <button
             type="button"
@@ -474,7 +474,7 @@ export default function App() {
             aria-current={activeTab === 'help' ? 'page' : undefined}
           >
             <span className="topbar-nav-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}><IconShield size={15} /></span>
-            <span>Help</span>
+            <span>Get help</span>
           </button>
         </nav>
         <div id="tour-child-account" className="header-actions">
@@ -532,20 +532,20 @@ export default function App() {
                 <BootsCompanion compact label="Boots your study buddy" />
               </div>
               <div className="boots-hero-speech">
-                <h2 id="privacy-heading">Hi! I’m Boots 🎒</h2>
+                <h2 id="privacy-heading">Hi! I’m Boots 🌈</h2>
                 <p>
-                  Your friendly homework and curiosity buddy! Ask me about science, maths, history, or creative writing.
+                  Your friendly learning buddy! Ask about science, maths, history, stories, or anything you are wondering about.
                 </p>
                 <div className="boots-hero-tip">
                   <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center' }}><IconShield size={13} /></span>
-                  <span>Keep passwords, your address, and private photos secret</span>
+                  <span>Kind rule: keep passwords, your address, and private photos secret</span>
                 </div>
               </div>
             </section>
 
             {chatPaused && (
               <p className="notice" role="status" style={{ marginBottom: '1rem' }}>
-                <strong>Chat is currently paused.</strong> Lessons and the help page remain available.
+                <strong>Let’s take a little pause.</strong> You can still explore the lessons and help pages.
               </p>
             )}
 
@@ -612,7 +612,7 @@ export default function App() {
                 <input
                   type="text"
                   className="composer-input"
-                  placeholder={chatPaused ? 'Chat is currently paused…' : 'Ask Boots anything (homework, science, stories)…'}
+                  placeholder={chatPaused ? 'Let’s take a little pause…' : 'What would you like to learn?'}
                   disabled={chatBusy || chatPaused}
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
@@ -661,9 +661,9 @@ export default function App() {
           <div className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">Smart Quests</p>
-                <h1>Fun thinking quests.</h1>
-                <p>Discover how Boots thinks, practice asking awesome questions, and become an online privacy champ!</p>
+                <p className="eyebrow">Explore together</p>
+                <h1>Little learning adventures.</h1>
+                <p>Try two playful activities, practise asking great questions, and learn how to keep your private things safe.</p>
               </div>
               <BootsCompanion label="Boots encouraging learning" />
             </div>
@@ -671,11 +671,11 @@ export default function App() {
             {/* Interactive Lesson 1 */}
             <section className="panel panel-soft lesson-activity" aria-labelledby="lesson-prompt-heading">
               <div className="lesson-meta">
-                <span>Smart Quest · 1 of 2</span>
-                <span>Interactive practice</span>
+                <span>Adventure · 1 of 2</span>
+                <span>Try it out</span>
               </div>
               <div>
-                <h2 id="lesson-prompt-heading">The Great Question Challenge</h2>
+                <h2 id="lesson-prompt-heading">Build a brilliant question</h2>
                 <p className="small">
                   Help Boots give the best answer! Tap the clues that help Boots understand your homework question:
                 </p>
@@ -705,11 +705,11 @@ export default function App() {
             {/* Interactive Lesson 2 */}
             <section className="panel privacy-card lesson-activity" aria-labelledby="lesson-privacy-heading">
               <div className="lesson-meta">
-                <span>Smart Quest · 2 of 2</span>
-                <span>Secret shield challenge</span>
+                <span>Adventure · 2 of 2</span>
+                <span>Secret shield</span>
               </div>
               <div>
-                <h2 id="lesson-privacy-heading">The Secret Shield Challenge</h2>
+                <h2 id="lesson-privacy-heading">Your secret shield</h2>
                 <p className="small">
                   Which of these should stay super secret and NEVER be shared with any chatbot or stranger online?
                 </p>
@@ -739,14 +739,14 @@ export default function App() {
             {/* Coming Soon Lessons */}
             <section aria-labelledby="more-lessons-heading">
               <div className="section-head">
-                <h2 id="more-lessons-heading">More fun quests</h2>
-                <span className="small">Upcoming learning topics</span>
+                <h2 id="more-lessons-heading">More adventures</h2>
+                <span className="small">Coming soon</span>
               </div>
               <div className="grid grid-two">
                 {LESSONS.filter((l) => l.status === 'coming-soon').map((lesson) => (
                   <article key={lesson.id} className="panel lesson-card">
                     <div className="lesson-meta">
-                      <span>Upcoming</span>
+                      <span>Coming soon</span>
                       <span>{lesson.duration}</span>
                     </div>
                     <h3>{lesson.title}</h3>
@@ -766,9 +766,9 @@ export default function App() {
           <div className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">My Notebook</p>
-                <h1>Questions you’ve explored.</h1>
-                <p>Review the topics, questions, and homework ideas you’ve explored with Boots.</p>
+                <p className="eyebrow">My Boots notebook</p>
+                <h1>Things you’ve explored.</h1>
+                <p>Look back at the topics, questions, and ideas you’ve explored with Boots.</p>
               </div>
             </div>
 
@@ -777,8 +777,8 @@ export default function App() {
                 {historyItems.length === 0 ? (
                   <div className="empty-state-card">
                     <div className="empty-state-icon" aria-hidden="true"><IconChat size={24} /></div>
-                    <h3>Your study notebook is empty!</h3>
-                    <p>Ask Boots a homework question or curiosity in the Chat tab and it will appear here in your notebook.</p>
+                    <h3>Your notebook is ready for its first adventure!</h3>
+                    <p>Ask Boots a question in the Ask Boots tab and it will appear here for you.</p>
                   </div>
                 ) : (
                   historyItems.map((item) => (
@@ -808,9 +808,9 @@ export default function App() {
           <div className="grid">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">Help & Support</p>
-                <h1>Real people who are here for you.</h1>
-                <p>Boots is great for homework and fun questions, but for personal questions or when you need support, real people are always the best to talk with!</p>
+                <p className="eyebrow">You can ask for help</p>
+                <h1>People who care can help.</h1>
+                <p>Boots is great for learning. If something feels worrying or personal, a trusted grown-up is the best person to talk with.</p>
               </div>
               <BootsCompanion label="Boots offering comfort and help" />
             </div>
@@ -822,8 +822,8 @@ export default function App() {
                   <IconHeart size={15} />
                 </span>
                 <div>
-                  <strong id="help-storyboard-heading">Support for personal or sensitive questions</strong>
-                  <p>If you are thinking about something personal, health-related, or emotional, talking with a professional or your parents is always the best choice.</p>
+                  <strong id="help-storyboard-heading">When something feels personal or worrying</strong>
+                  <p>If something is on your mind, talking with a trusted grown-up or a professional can help you feel supported.</p>
                 </div>
               </div>
 
@@ -831,7 +831,7 @@ export default function App() {
                 <div className="storyboard-step">
                   <span className="step-number">1</span>
                   <div>
-                    <strong>Talk with your parents or family</strong>
+                    <strong>Talk with a grown-up you trust</strong>
                     <p className="small">Your parents, carers, or trusted family members care about you and can talk things through when you have questions or worries.</p>
                   </div>
                 </div>
@@ -845,7 +845,7 @@ export default function App() {
                 <div className="storyboard-step">
                   <span className="step-number">3</span>
                   <div>
-                    <strong>Free confidential helplines</strong>
+                    <strong>Someone to talk to</strong>
                     <p className="small">
                       If you ever need confidential help at any time:
                       <br />
@@ -860,20 +860,20 @@ export default function App() {
 
             {/* Guided Tour Restart */}
             <section className="panel">
-              <h2>Walkthrough guide</h2>
-              <p className="small">Need a reminder of how the learning companion works?</p>
+              <h2>Show me around</h2>
+              <p className="small">Want a quick reminder of where everything is?</p>
               <button type="button" className="button button-secondary" onClick={restartTour}>
-                Restart guided walkthrough
+                Show me around again
               </button>
             </section>
 
             <section className="panel" aria-labelledby="child-reset-heading">
-              <h2 id="child-reset-heading">Reset demo</h2>
+              <h2 id="child-reset-heading">Start the demo again</h2>
               <p className="small">
-                Clears only this tab’s temporary preview messages and walkthrough position. It does not delete your account or server data.
+                Start this presentation from the beginning. Your account and saved family information stay safe.
               </p>
-              <button type="button" className="button button-secondary" onClick={resetDemo}>
-                Reset demo
+              <button type="button" className="button button-secondary" onClick={resetDemo} aria-label="Reset demo">
+                Start again
               </button>
             </section>
           </div>
@@ -889,7 +889,7 @@ export default function App() {
           aria-current={activeTab === 'chat' ? 'page' : undefined}
         >
           <span className="nav-tab-icon"><IconChat size={18} /></span>
-          <span>Chat</span>
+          <span>Ask Boots</span>
         </button>
         <button
           type="button"
@@ -899,7 +899,7 @@ export default function App() {
           aria-current={activeTab === 'lessons' ? 'page' : undefined}
         >
           <span className="nav-tab-icon"><IconBook size={18} /></span>
-          <span>Lessons</span>
+          <span>Learn</span>
         </button>
         <button
           type="button"
@@ -909,7 +909,7 @@ export default function App() {
           aria-current={activeTab === 'history' ? 'page' : undefined}
         >
           <span className="nav-tab-icon"><IconClock size={18} /></span>
-          <span>History</span>
+          <span>Notebook</span>
         </button>
         <button
           type="button"
@@ -919,14 +919,14 @@ export default function App() {
           aria-current={activeTab === 'help' ? 'page' : undefined}
         >
           <span className="nav-tab-icon"><IconShield size={18} /></span>
-          <span>Help</span>
+          <span>Get help</span>
         </button>
       </nav>
 
 
       {/* Footer Disclaimer */}
       <footer className="footer-note">
-        {supabaseConfigured ? 'Signed in · SafeAI learning companion' : 'Account sign-in required'}
+        {supabaseConfigured ? 'Your SafeAI learning space' : 'A grown-up needs to set up this space'}
       </footer>
     </div>
   )

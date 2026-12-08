@@ -277,25 +277,25 @@ export type ProviderTestResult = { provider: 'openai' | 'anthropic' | 'google'; 
 // Plain-language explanations for the stable error codes the provider routes
 // return. The provider's own error text never reaches the browser.
 const PROVIDER_ERROR_MESSAGES: Record<string, string> = {
-  provider_not_configured: 'Save a provider key first. Nothing was sent.',
-  provider_authentication_failed: 'The provider rejected the saved key. Check that it was copied in full and is enabled, then save it again.',
-  provider_quota_exceeded: 'The provider account has no remaining credit or quota. Add billing or credit with the provider, then test again.',
-  provider_rate_limited: 'The provider is rate-limiting this key right now. Wait a minute and try again.',
-  provider_model_unavailable: 'This key cannot use any of the supported models. Check that the provider account has model access enabled.',
-  provider_bad_request: 'The provider refused the request. Check the key belongs to the provider you selected.',
-  provider_overloaded: 'The provider is busy right now. Try again in a moment.',
-  provider_timeout: 'The provider took too long to answer. Try again in a moment.',
-  provider_unreachable: 'The server could not reach the provider. Try again in a moment.',
-  provider_empty_response: 'The provider returned an empty answer. Try again.',
-  provider_invalid_response: 'The provider returned an unusable answer. Try again.',
-  provider_status_update_failed: 'The test passed but the result could not be saved. Try again.',
-  secure_backend_not_configured: 'Secure key storage is not configured on this deployment yet.',
-  auth_backend_not_configured: 'Sign-in is not configured on this deployment yet.',
+  provider_not_configured: 'Set up the learning connection first. Nothing was sent.',
+  provider_authentication_failed: 'The saved connection was not accepted. Check the detail and try again.',
+  provider_quota_exceeded: 'The learning helper has no remaining allowance right now. Try again later.',
+  provider_rate_limited: 'The learning helper is taking a short breather. Wait a moment and try again.',
+  provider_model_unavailable: 'This learning helper is not ready for this connection. Choose another helper or try again.',
+  provider_bad_request: 'The learning helper could not use this connection. Check the selected helper and try again.',
+  provider_overloaded: 'The learning helper is busy right now. Try again in a moment.',
+  provider_timeout: 'The learning helper took too long to answer. Try again in a moment.',
+  provider_unreachable: 'The learning helper could not be reached. Try again in a moment.',
+  provider_empty_response: 'The learning helper did not send an answer. Try again.',
+  provider_invalid_response: 'The learning helper sent an answer SafeAI could not use. Try again.',
+  provider_status_update_failed: 'The check passed, but the result could not be saved. Try again.',
+  secure_backend_not_configured: 'The protected connection needs one more setup step on this deployment.',
+  auth_backend_not_configured: 'Sign-in needs one more setup step on this deployment.',
   authentication_required: 'Your session has ended. Sign in again.',
 }
 
 export const providerErrorMessage = (code: string) =>
-  PROVIDER_ERROR_MESSAGES[code] ?? 'The provider connection could not be verified. Nothing was changed.'
+  PROVIDER_ERROR_MESSAGES[code] ?? 'The learning connection could not be checked. Nothing was changed.'
 
 export async function testProviderConnection(): Promise<ProviderTestResult> {
   const result = await authenticatedApiRequest('/api/parent/provider-test', 'POST')
