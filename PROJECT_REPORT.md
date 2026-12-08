@@ -2,11 +2,21 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-12-08 11:58 GMT (presentation copy pass and PORT2 review)_
+_Last updated: 2026-12-08 12:02 GMT (presentation refactor committed and pushed)_
 
 ## Current status
 
-The presentation-focused UI refactor is complete in the working tree. The child experience now uses softer, child-friendly language, a light pastel visual treatment, and plain-language labels that keep implementation terms out of the showcase flow. Parent controls remain functional and are described in friendlier language where they are visible. Safety precedence, account boundaries, provider routing, persistence, and privacy controls were not weakened. The hosted parent signup was re-tested with a temporary dummy account attempt and still returned an account-creation failure before any test family was created; deployment configuration remains an open integration issue. **PORT2 evidence status: ready for UI, safety, accessibility, and prototype-limit evidence; not ready to claim live account creation until the hosted signup configuration is corrected.**
+The presentation-focused UI refactor is complete and committed to GitHub in commit `7fa9c71`. The child experience now uses softer, child-friendly language, a light pastel visual treatment, and plain-language labels that keep implementation terms out of the showcase flow. Parent controls remain functional and are described in friendlier language where they are visible. Safety precedence, account boundaries, provider routing, persistence, and privacy controls were not weakened. The hosted parent signup was re-tested with a temporary dummy account attempt and still returned an account-creation failure before any test family was created; deployment configuration remains an open integration issue. **PORT2 evidence status: ready for UI, safety, accessibility, and prototype-limit evidence; not ready to claim live account creation until the hosted signup configuration is corrected.**
+
+### 2026-12-08 12:02 GMT — Published presentation refactor to GitHub
+
+- **What changed:** Committed the child-friendly presentation refactor and its acceptance report updates as `7fa9c71` (`Soften SafeAI presentation experience`) and pushed it to the public `main` branch at `https://github.com/crrishjoshi/safeai-learning-hub`.
+- **Files/systems affected:** GitHub `main`, the seven files listed in the preceding entries, and this report. No Supabase record, Vercel environment value, API key, account, or child data changed.
+- **Why it changed:** Preserve an inspectable, presentation-ready source state and keep the report aligned with the delivered implementation.
+- **What remains simulated:** The hosted deployment may require its normal Vercel redeploy before the new copy appears at the stable demo URLs. Hosted account creation remains unverified because the temporary signup attempt failed; no test family was created.
+- **Tests or checks performed:** The pushed commit was created only after the final lint, 63/63 test, build, secret-scan, safety-evaluation, and `git diff --check` gate passed.
+- **Security and data-protection impact:** The commit contains no secret values, passwords, provider responses, real account identifiers, or child data. The public repository continues to describe the prototype boundary.
+- **New assumptions, risks, or open decisions:** Vercel deployment status was not changed manually in this turn. If the showcase uses the hosted URLs, confirm the new commit has been deployed before presenting.
 
 ### 2026-12-08 11:55 GMT — Removed remaining technical wording from parent-facing controls
 
