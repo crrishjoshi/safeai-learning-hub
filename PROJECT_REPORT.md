@@ -2,11 +2,31 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-12-08 12:02 GMT (presentation refactor committed and pushed)_
+_Last updated: 2026-12-08 12:31 GMT (parent family-space visual polish verified)_
 
 ## Current status
 
-The presentation-focused UI refactor is complete and committed to GitHub in commit `7fa9c71`. The child experience now uses softer, child-friendly language, a light pastel visual treatment, and plain-language labels that keep implementation terms out of the showcase flow. Parent controls remain functional and are described in friendlier language where they are visible. Safety precedence, account boundaries, provider routing, persistence, and privacy controls were not weakened. The hosted parent signup was re-tested with a temporary dummy account attempt and still returned an account-creation failure before any test family was created; deployment configuration remains an open integration issue. **PORT2 evidence status: ready for UI, safety, accessibility, and prototype-limit evidence; not ready to claim live account creation until the hosted signup configuration is corrected.**
+The presentation-focused UI refactor is complete and committed to GitHub in commit `7fa9c71`, with a follow-up family-space visual polish in the working tree. The child experience now uses softer, child-friendly language, a light pastel visual treatment, and plain-language labels that keep implementation terms out of the showcase flow. Parent controls remain functional and are described in friendlier language where they are visible. Safety precedence, account boundaries, provider routing, persistence, and privacy controls were not weakened. The hosted parent signup was re-tested with a temporary dummy account attempt and still returned an account-creation failure before any test family was created; deployment configuration remains an open integration issue. **PORT2 evidence status: ready for UI, safety, accessibility, and prototype-limit evidence; not ready to claim live account creation until the hosted signup configuration is corrected.**
+
+### 2026-12-08 12:31 GMT — Verified the family-space polish pass
+
+- **What changed:** Completed the final local browser review of the softer parent and child presentation surfaces, including the parent secondary-action styling correction. No additional product behavior was changed.
+- **Files/systems affected:** Local child and parent Vite apps, `apps/parent/src/App.tsx`, `packages/shared/src/styles.css`, and this report. No hosted deployment or external data changed.
+- **Why it changed:** Confirm the new presentation layer remains usable at the target mobile showcase size after the parent theme was added.
+- **What remains simulated:** Authentication, family data, provider responses, notifications, analytics, and safeguarding operations retain the existing prototype/deployment limitations. The hosted parent signup failure is still unresolved.
+- **Tests or checks performed:** Playwright at 390×844 with reduced motion confirmed required friendly copy in both apps and no horizontal overflow. `npm run lint`, `npm test` (63/63), `npm run build`, `npm run scan` (0 findings across 68 files), `npm run evaluate:safety`, and `git diff --check` all passed. The visual screenshots were reviewed locally.
+- **Security and data-protection impact:** No network route, credential, key, storage, safety rule, or data boundary changed. No real account or child data was used.
+- **New assumptions, risks, or open decisions:** The new theme is ready for a hosted screenshot once the next Vercel deployment is available. The live account-creation gap remains explicitly outside the UI polish scope.
+
+### 2026-12-08 12:18 GMT — Added a softer family-space theme
+
+- **What changed:** Added a warm, light family-space theme for the parent sign-in, setup/recovery states, navigation, dashboard cards, lists, status labels, connection panel, learning controls, and secondary actions. The parent experience now visually matches the softer child-facing presentation without changing the account, safety, approval, history, or connection behavior.
+- **Files affected:** `apps/parent/src/App.tsx`, `packages/shared/src/styles.css`, and this report.
+- **Why it changed:** The parent view was still visually dark and technical beside the refreshed child view. A calmer family-space presentation makes the full demo feel coherent while keeping parent-only controls clear.
+- **What remains simulated:** No account, family, child record, provider response, notification service, analytics, or production safeguarding operation was added. Hosted signup remains the known live integration gap.
+- **Tests or checks performed:** Source-level class coverage was checked for parent auth/dashboard roots. A local responsive Playwright check at 390×844 confirmed the child and parent friendly copy, no horizontal overflow, and reduced-motion browser setting; screenshots were visually reviewed. The full acceptance gate passed after this styling change.
+- **Security and data-protection impact:** Styling and root class changes only. No keys, credentials, network routes, storage, API behavior, safety rules, or data boundaries changed.
+- **New assumptions, risks, or open decisions:** The parent theme uses the existing colour-plus-text safety labels and focus styles. A final hosted screenshot should be taken after Vercel deploys the new commit.
 
 ### 2026-12-08 12:02 GMT — Published presentation refactor to GitHub
 

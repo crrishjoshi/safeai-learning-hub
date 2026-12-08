@@ -154,7 +154,7 @@ function AuthGate({ notice }: { notice?: string }) {
   const submitLabel = mode === 'create' ? 'Create parent account' : mode === 'reset' ? 'Send reset link' : 'Sign in'
 
   return (
-    <main className="auth-shell">
+    <main className="auth-shell parent-auth">
       <section className="auth-card" aria-labelledby="parent-sign-in-title">
         <Brand />
         <p className="eyebrow">Parent space</p>
@@ -230,7 +230,7 @@ function FamilySetup({ onDone, onSignOut }: { onDone: () => void; onSignOut: () 
   }
 
   return (
-    <main className="auth-shell">
+    <main className="auth-shell parent-auth">
       <section className="auth-card" aria-labelledby="family-setup-title">
         <Brand />
         <p className="eyebrow">Almost there</p>
@@ -282,7 +282,7 @@ function PasswordRecovery({ onDone, onSignOut }: { onDone: () => void; onSignOut
   }
 
   return (
-    <main className="auth-shell">
+    <main className="auth-shell parent-auth">
       <section className="auth-card" aria-labelledby="password-recovery-title">
         <Brand />
         <p className="eyebrow">Password reset</p>
@@ -888,7 +888,7 @@ export default function App() {
 
   if (supabaseConfigured && access === 'checking') {
     return (
-      <main className="auth-shell">
+      <main className="auth-shell parent-auth">
         <p className="small" role="status">Checking your account…</p>
       </main>
     )
@@ -909,7 +909,7 @@ export default function App() {
   if (!supabaseConfigured) return <AuthGate />
 
   return (
-    <div className="site-shell">
+    <div className="site-shell parent-app">
       {/* Top Header */}
       <header className="topbar">
         <Brand />

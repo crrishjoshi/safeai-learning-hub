@@ -1658,6 +1658,138 @@ p { line-height: 1.55; color: var(--ink-secondary); font-size: 0.92rem; }
   box-shadow: 0 0 8px rgba(128, 103, 216, 0.42);
 }
 
+/* ========================================================================
+   Parent-Friendly Family Theme
+   Calm, warm grown-up space for presentations without changing functionality.
+   ======================================================================== */
+
+.parent-app, .parent-auth {
+  --bg: #f7f5ff;
+  --bg-deep: #f1effb;
+  --surface: #ffffff;
+  --surface-hover: #faf8ff;
+  --surface-soft: #f8f6ff;
+  --surface-elevated: #ffffff;
+  --ink: #2c2542;
+  --ink-secondary: #6f6682;
+  --muted: #8f86a0;
+  --line: rgba(119, 103, 160, 0.18);
+  --line-strong: rgba(119, 103, 160, 0.32);
+  --line-subtle: rgba(119, 103, 160, 0.12);
+  --lilac: #8067d8;
+  --lilac-hover: #6f55c4;
+  --lilac-soft: rgba(128, 103, 216, 0.12);
+  --lilac-glow: rgba(128, 103, 216, 0.2);
+  background:
+    radial-gradient(ellipse 70% 420px at 50% -60px, rgba(220, 209, 255, 0.55), transparent 72%),
+    radial-gradient(circle 320px at 0% 42%, rgba(196, 232, 239, 0.24), transparent 72%),
+    radial-gradient(circle 360px at 100% 72%, rgba(255, 220, 231, 0.3), transparent 72%),
+    #f7f5ff;
+  color: var(--ink);
+}
+
+.parent-auth { min-height: 100vh; }
+.parent-auth .auth-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(119, 103, 160, 0.16);
+  box-shadow: 0 24px 70px rgba(103, 84, 145, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.parent-auth h1, .parent-auth h2, .parent-auth h3,
+.parent-app h1, .parent-app h2, .parent-app h3 { color: #302844; }
+.parent-auth p, .parent-app p { color: #6f6682; }
+.parent-auth .small, .parent-app .small { color: #847a96; }
+.parent-auth .brand-word, .parent-app .brand-word { color: #302544; }
+.parent-auth .brand-sub, .parent-app .brand-sub { color: #8b81a0; }
+.parent-auth .field label, .parent-app .field label { color: #5f5572; }
+.parent-auth .field input, .parent-auth .field textarea, .parent-auth .field select,
+.parent-app .field input, .parent-app .field textarea, .parent-app .field select {
+  background: #fffafe;
+  color: #302544;
+  border-color: rgba(119, 103, 160, 0.22);
+}
+.parent-auth .notice, .parent-app .notice {
+  background: #ffffff;
+  color: #4d435e;
+  border-color: rgba(119, 103, 160, 0.2);
+  box-shadow: 0 6px 18px rgba(103, 84, 145, 0.08);
+}
+.parent-auth .notice strong, .parent-app .notice strong { color: #302544; }
+.parent-auth .notice-preview, .parent-app .notice-preview {
+  background: #fff8e8;
+  border-color: #ead5a5;
+  color: #8b642c;
+}
+.parent-auth .notice-preview strong, .parent-app .notice-preview strong { color: #6f4d1e; }
+.parent-auth .button-secondary, .parent-app .button-secondary {
+  background: #f4efff;
+  color: #5f4eb2;
+  border-color: #d8caf8;
+}
+.parent-auth .button-secondary:hover, .parent-app .button-secondary:hover {
+  background: #ece4ff;
+  color: #4d3f78;
+  border-color: #bca9ee;
+}
+.parent-auth .button-quiet, .parent-app .button-quiet { color: #8067d8; }
+.parent-auth .button-quiet:hover, .parent-app .button-quiet:hover { background: #f2edff; }
+.parent-app .topbar {
+  background: rgba(255, 255, 255, 0.52);
+  border-bottom-color: rgba(119, 103, 160, 0.12);
+}
+.parent-app .topbar-nav {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(119, 103, 160, 0.18);
+  box-shadow: 0 4px 14px rgba(103, 84, 145, 0.08);
+}
+.parent-app .topbar-nav-button { color: #827793; }
+.parent-app .topbar-nav-button:hover { color: #302544; background: #f5f0ff; }
+.parent-app .topbar-nav-button.active {
+  color: #ffffff;
+  background: #8067d8;
+  border-color: #8067d8;
+  box-shadow: 0 5px 14px rgba(128, 103, 216, 0.22);
+}
+.parent-app .side-nav {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(119, 103, 160, 0.18);
+  box-shadow: 0 8px 22px rgba(103, 84, 145, 0.08);
+}
+.parent-app .side-nav-heading { color: #8b81a0; }
+.parent-app .nav-button { color: #827793; }
+.parent-app .nav-button:hover, .parent-app .nav-button.active { color: #4d3f78; background: #f2edff; }
+.parent-app .page-heading { border-bottom-color: rgba(119, 103, 160, 0.14); }
+.parent-app .panel, .parent-app .lesson-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(119, 103, 160, 0.18);
+  box-shadow: 0 8px 24px rgba(103, 84, 145, 0.08);
+}
+.parent-app .panel-soft { background: #faf8ff; border-color: rgba(128, 103, 216, 0.2); }
+.parent-app .hero-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #fbf8ff 72%, #f3efff 100%);
+  border-color: rgba(128, 103, 216, 0.24);
+  box-shadow: 0 12px 30px rgba(103, 84, 145, 0.1);
+}
+.parent-app .stat, .parent-app .list-row, .parent-app .api-status-card,
+.parent-app .empty-state-card, .parent-app .suggestion, .parent-app .filter-button,
+.parent-app .choice {
+  background: #ffffff;
+  border-color: rgba(119, 103, 160, 0.18);
+  color: #6f6682;
+}
+.parent-app .stat-value, .parent-app .list-copy strong, .parent-app .empty-state-card h3 { color: #302544; }
+.parent-app .stat-label, .parent-app .list-copy p, .parent-app .lesson-meta { color: #8b81a0; }
+.parent-app .suggestion:hover, .parent-app .filter-button:hover { color: #4d3f78; background: #f7f3ff; border-color: rgba(128, 103, 216, 0.3); }
+.parent-app .filter-button.active { color: #ffffff; background: #8067d8; border-color: #8067d8; box-shadow: 0 5px 14px rgba(128, 103, 216, 0.22); }
+.parent-app .choice:hover, .parent-app .choice.selected { color: #4d3f78; background: #f5f0ff; border-color: #8067d8; }
+.parent-app .choice::before { background: #fffafe; border-color: rgba(119, 103, 160, 0.32); }
+.parent-app .progress-track { background: #eeeafa; }
+.parent-app .api-masked-code { color: #4d435e; background: #f7f4ff; border-color: rgba(119, 103, 160, 0.22); box-shadow: none; }
+.parent-app .status-label.status-allowed { color: #187a58; background: #e8f8f0; border-color: #a7dfc5; box-shadow: none; }
+.parent-app .status-label.status-support { color: #5f4eb2; background: #f0ebff; border-color: #c9b9f6; box-shadow: none; }
+.parent-app .status-label.status-approval { color: #93651d; background: #fff5d9; border-color: #efd28a; box-shadow: none; }
+.parent-app .status-label.status-blocked { color: #ad3657; background: #ffedf2; border-color: #f2b4c3; box-shadow: none; }
+.parent-app .status-label.status-urgent { color: #7a3caa; background: #f7ecff; border-color: #d9b9f4; box-shadow: none; }
+
 @media (max-width: 600px) {
   .boots-hero-card {
     flex-direction: column;
