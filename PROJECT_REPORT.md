@@ -2,11 +2,21 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-12-10 15:08 GMT (post-restore reachability recheck)_
+_Last updated: 2026-12-10 15:09 GMT (live sign-in surface smoke check)_
 
 ## Current status
 
 The current child-friendly source is now deployed to both stable Vercel aliases. The Supabase project was restored from `INACTIVE`; the latest connector poll still reports `COMING_UP`, but the public hostname now resolves and the auth service responds, so network reachability is restored while Supabase completes startup. Production environment-variable names remain present on both Vercel projects; their values remain encrypted and were not read, so credential correctness and live account creation are not claimed until a private owner-controlled sign-in test succeeds. **PORT2 evidence status: local code, safety evidence, hosted roots, and protected-route boundaries pass; authenticated family flows and provider responses remain pending Supabase becoming healthy and a safe private smoke test.**
+
+### 2026-12-10 15:09 GMT — Verified the live parent and child sign-in surfaces
+
+- **What changed:** Performed a browser smoke check against both stable Vercel aliases. No account was created and no application source, deployment setting, environment value, or database record was changed.
+- **Files/systems affected:** Hosted child and parent sign-in pages; this report. No secret value was read.
+- **Why it changed:** Confirm the showcase entry points themselves are reachable and present the intended separate parent/child account model after redeployment.
+- **What remains simulated or unverified:** The forms were not submitted. Successful authentication, parent signup, child creation, provider connection, and live family data remain unverified while Supabase reports `COMING_UP`. No persistent dummy account was created because that would transmit and store credentials.
+- **Tests or checks performed:** The child page visibly presented child-account sign-in only; the parent page visibly presented parent sign-in, password recovery, and create-parent-account controls. Earlier HTTP checks confirmed both roots return 200 and protected API routes return 401 without a session.
+- **Security and data-protection impact:** Read-only browser inspection. No email, password, API key, account, child data, or provider payload was transmitted or stored by this check.
+- **New assumptions, risks, or open decisions:** A successful authenticated smoke test requires an owner-approved test account and Supabase `ACTIVE_HEALTHY` status. The showcase can use the current URLs for demonstrating the sign-in surfaces, but live account creation must not be claimed yet.
 
 ### 2026-12-10 15:08 GMT — Rechecked Supabase after restore
 
