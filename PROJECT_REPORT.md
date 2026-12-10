@@ -2,7 +2,7 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-12-10 14:55 GMT (read-only live integration audit)_
+_Last updated: 2026-12-10 14:58 GMT (read-only live integration audit)_
 
 ## Current status
 
@@ -16,7 +16,7 @@ The presentation-focused UI refactor is complete in source and committed to GitH
 - **What remains simulated or unverified:** Local provider tests use fixtures and do not call a real AI provider. Live authenticated parent/child flows, provider responses, family records, Realtime updates, and notifications were not claimed because no live test credentials were used. Vercel environment-variable names exist, but encrypted values were not read or validated. No real API key was tested.
 - **Tests or checks performed:** Both hosted roots returned HTTP 200. Child `/api/ai/chat` and parent activity/children/cron routes returned HTTP 401 without a session. Both sites returned the configured CSP, HSTS, nosniff, frame-deny, referrer, Permissions-Policy, and COOP headers. Vercel production metadata listed child `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; parent listed those plus `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `API_KEY_ENCRYPTION_SECRET`, `API_KEY_ENCRYPTION_KEY_VERSION`, and `CRON_SECRET`, without exposing values. The live bundles did not contain the current friendly copy or warm parent theme, confirming stale deployments. The Supabase hostname `oxuacclbibgbggooqqfy.supabase.co` returned DNS `NXDOMAIN` from this environment. Local `npm run lint`, `npm test` (63/63), `npm run build`, `npm run scan` (0 findings across 68 files), `npm run evaluate:safety`, and `git diff --check` all passed.
 - **Security and data-protection impact:** Read-only checks only. No key, token, password, provider response, account, child data, browser storage, or API payload containing sensitive data was accessed. Protected routes failed closed with 401 and no provider call was made by the audit.
-- **New assumptions, risks, or open decisions:** The live release path is disconnected or stale: the latest stable Vercel deployments were created on 2026-10-23 by `antigravity`, while GitHub `main` is at `f021101`. The owner must verify the Supabase project/ref and DNS, then deploy the current source to both Vercel projects. After that, a private owner-controlled smoke test is needed for parent signup, child creation, provider connection, allowed chat, approval, blocked, and notification flows.
+- **New assumptions, risks, or open decisions:** The live release path is disconnected or stale: the latest stable Vercel deployments were created on 2026-10-23 by `antigravity`, while GitHub `main` is at `f021101`. The owner must verify the Supabase project/ref and DNS, then deploy the current source to both Vercel projects. After that, a private owner-controlled smoke test is needed for parent signup, child creation, provider connection, allowed chat, approval, blocked, and notification flows. Git also reports a non-monotonic macOS sidecar index under `.git/objects/pack/._pack-…idx`; status and push succeeded, but repository metadata cleanup remains an open maintenance item.
 
 ### 2026-12-08 12:31 GMT — Verified the family-space polish pass
 
