@@ -2,11 +2,21 @@
 
 > Living document. Read this at any point to learn what has happened in the project and how API keys and data have been protected. Every change made by Claude, Antigravity, Codex, or any project contributor is logged here (newest entries at the top of the Change Log).
 
-_Last updated: 2026-12-10 15:07 GMT (live reachability repair and deployment verification)_
+_Last updated: 2026-12-10 15:08 GMT (post-restore reachability recheck)_
 
 ## Current status
 
-The current child-friendly source is now deployed to both stable Vercel aliases. The Supabase project was restored from `INACTIVE`; the Supabase connector still reports `COMING_UP`, but the public hostname now resolves and the auth service responds, so network reachability is restored while Supabase completes startup. Production environment-variable names remain present on both Vercel projects; their values remain encrypted and were not read, so credential correctness and live account creation are not claimed until a private owner-controlled sign-in test succeeds. **PORT2 evidence status: local code, safety evidence, hosted roots, and protected-route boundaries pass; authenticated family flows and provider responses remain pending Supabase becoming healthy and a safe private smoke test.**
+The current child-friendly source is now deployed to both stable Vercel aliases. The Supabase project was restored from `INACTIVE`; the latest connector poll still reports `COMING_UP`, but the public hostname now resolves and the auth service responds, so network reachability is restored while Supabase completes startup. Production environment-variable names remain present on both Vercel projects; their values remain encrypted and were not read, so credential correctness and live account creation are not claimed until a private owner-controlled sign-in test succeeds. **PORT2 evidence status: local code, safety evidence, hosted roots, and protected-route boundaries pass; authenticated family flows and provider responses remain pending Supabase becoming healthy and a safe private smoke test.**
+
+### 2026-12-10 15:08 GMT — Rechecked Supabase after restore
+
+- **What changed:** Performed a second post-restore reachability check; no source, deployment, environment value, database record, or account was changed.
+- **Files/systems affected:** Supabase project `safeai-learning-hub` and this report. No secret value was read.
+- **Why it changed:** Confirm whether the restored project had completed startup before claiming live authentication or API-key functionality for the showcase.
+- **What remains simulated or unverified:** The Supabase connector still reports `COMING_UP`. Public DNS resolves and `/auth/v1/health` returns HTTP 401, which confirms the service is reachable but does not validate an application credential. Existing encrypted Vercel variables remain preserved and uninspected.
+- **Tests or checks performed:** Repeated DNS resolution and auth-service request after a 20-second wait; both remained network-reachable. No authenticated signup or provider call was attempted.
+- **Security and data-protection impact:** Read-only health checks only; no keys, passwords, child data, account records, or provider payloads were accessed.
+- **New assumptions, risks, or open decisions:** Wait for `ACTIVE_HEALTHY` before claiming account creation. If startup remains prolonged, inspect Supabase project status/logs in the owner dashboard; do not rotate or expose keys as part of this showcase repair.
 
 ### 2026-12-10 15:07 GMT — Restored live reachability and redeployed the showcase builds
 
